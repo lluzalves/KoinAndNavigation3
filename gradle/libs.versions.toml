@@ -1,0 +1,90 @@
+[versions]
+# Core Stack
+agp = "9.0.0"
+kotlin = "2.3.0"
+ksp = "2.3.4"
+
+# Android & Compose
+composeBom = "2026.01.00"
+coreKtx = "1.17.0"
+lifecycle = "2.10.0"
+activityCompose = "1.12.2"
+nav3 = "1.0.0"
+
+# Dependency Injection (Koin 4.x)
+koin = "4.1.1"
+koinAnnotations = "2.3.1"
+koinNav3 = "4.2.0-beta3"
+
+# Networking & Serialization
+ktor = "3.3.3"
+
+# Testing
+mockk = "1.14.7"
+turbine = "1.2.1"
+coroutinesTest = "1.10.2"
+transportationConsumer = "4.0.0"
+
+[libraries]
+# AndroidX Core
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-lifecycle-runtime = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+
+# Navigation 3
+androidx-lifecycle-viewmodel-navigation3 = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3" }
+androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "nav3" }
+androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "nav3" }
+
+# Compose
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-material-icons = { group = "androidx.compose.material", name = "material-icons-extended" }
+androidx-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+
+# Koin 4.x & Annotations
+koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
+koin-compose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koin" }
+koin-annotations = { module = "io.insert-koin:koin-annotations", version.ref = "koinAnnotations" }
+koin-ksp-compiler = { module = "io.insert-koin:koin-ksp-compiler", version.ref = "koinAnnotations" }
+koin-compose-navigation3 = { module = "io.insert-koin:koin-compose-navigation3", version.ref = "koinNav3" }
+
+# Ktor 3
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
+ktor-serialization = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
+ktor-logging = { module = "io.ktor:ktor-client-logging", version.ref = "ktor" }
+ktor-negotiation = {module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor"}
+
+# Testing
+test-mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+test-turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
+test-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutinesTest" }
+koin-test = { module = "io.insert-koin:koin-test", version.ref = "koin" }
+koin-test-junit4 = {module = "io.insert-koin:koin-test-junit4", version.ref="koin"}
+androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+ktor-client-mock = { module = "io.ktor:ktor-client-mock", version.ref = "ktor" }
+transportation-consumer = { group = "com.google.android.libraries.mapsplatform.transportation", name = "transportation-consumer", version.ref = "transportationConsumer" }
+
+
+[bundles]
+koin = ["koin-android", "koin-compose", "koin-annotations"]
+ktor = ["ktor-client-core", "ktor-client-cio", "ktor-serialization", "ktor-logging", "ktor-negotiation"]
+navigation3 = ["androidx-navigation3-runtime", "androidx-navigation3-ui", "koin-compose-navigation3"]
+unit-testing = ["test-mockk", "test-turbine", "test-coroutines", "koin-test", "koin-test-junit4", "ktor-client-mock"]
+integration-testing = ["androidx-ui-test-junit4"]
+
+[plugins]
+# Android
+android-application = { id = "com.android.application", version.ref = "agp" }
+
+# Kotlin
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = {id = "org.jetbrains.kotlin.plugin.serialization", version.ref="kotlin"}
+
+# KSP
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
